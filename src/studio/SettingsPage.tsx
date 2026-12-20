@@ -34,7 +34,7 @@ const PLANS = [
 export default function SettingsPage() {
   const { search } = useLocation();
   const tab = search.get('tab') ?? 'account';
-  const { settings, setSettings, notify, setVideos, resetDraft } = useStudio();
+  const { settings, setSettings, notify, clearAll } = useStudio();
   const [plan, setPlan] = useState(() => localStorage.getItem('vg-plan') ?? 'free');
   const [confirm, setConfirm] = useState(false);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setSettings((s) => ({ ...s, [k]: v }));
@@ -112,7 +112,7 @@ export default function SettingsPage() {
           {tab === 'security' && (<>
             <h3>Security</h3>
             <Row title="Two-factor authentication" hint="Ask for a code from an authenticator app"><Toggle label="Two-factor authentication" on={false} onChange={() => notify('Two-factor setup is not connected in this copy')} /></Row>
-            <Row title="Clear my data" hint="Delete drafts, videos and brand systems saved in this browser">
+            <Row title="Clear my data" hint="Delete the draft, videos, brand systems, settings and plan saved in this browser">
               <button type="button" className="st-btn st-btn-line sm danger" onClick={() => setConfirm(true)}><Icon name="trash" size={14} />Clear</button>
             </Row>
           </>)}
@@ -120,8 +120,8 @@ export default function SettingsPage() {
       </div>
       <Modal open={confirm} onClose={() => setConfirm(false)} title="Clear my data?">
         <div className="ed-submit">
-          <p className="pn-hint">Your draft and the list of videos will be emptied. This can’t be undone.</p>
-          <button type="button" className="st-btn st-btn-dark full big" onClick={() => { setVideos([]); resetDraft(); setConfirm(false); notify('Data cleared'); }}>Clear data</button>
+          <p className="pn-hint">Your draft, videos, brand systems, settings and plan choice saved in this browser will be removed. This can’t be undone.</p>
+          <button type="button" className="st-btn st-btn-dark full big" onClick={() => { clearAll(); setPlan('free'); setConfirm(false); notify('Data cleared'); }}>Clear data</button>
         </div>
       </Modal>
     </Frame>

@@ -80,7 +80,7 @@ function useStored<T>(key: string, init: () => T): [T, Dispatch<SetStateAction<T
 }
 
 type Ctx = {
-  draft: Draft; setDraft: Dispatch<SetStateAction<Draft>>; resetDraft: () => void;
+  draft: Draft; setDraft: Dispatch<SetStateAction<Draft>>; resetDraft: () => void; clearAll: () => void;
   brands: BrandSystem[]; setBrands: Dispatch<SetStateAction<BrandSystem[]>>;
   videos: Video[]; setVideos: Dispatch<SetStateAction<Video[]>>;
   settings: Settings; setSettings: Dispatch<SetStateAction<Settings>>;
@@ -109,6 +109,11 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   }, [videos, setVideos]);
   const value: Ctx = {
     draft, setDraft, resetDraft: () => setDraft({ ...defaultDraft(), ratio: settings.defaultRatio, scenes: [newScene()] }),
+    // Everything the studio keeps in this browser: draft, videos, brand systems, settings and plan.
+    clearAll: () => {
+      setDraft(defaultDraft()); setVideos([]); setBrands(defaultBrands()); setSettings(defaultSettings());
+      try { localStorage.removeItem('vg-plan'); } catch { /* storage blocked */ }
+    },
     brands, setBrands, videos, setVideos, settings, setSettings, toast, notify: setToast, helpOpen, setHelpOpen,
   };
   return (
