@@ -4,6 +4,7 @@ import Logo from './Logo';
 import LanguagePicker from './LanguagePicker';
 import { CookieCard, PrivacyDialog, loadChoice, storeChoice, type Choice } from './Consent';
 import { AngleMark, ArrowLeft, Close, Eye, EyeOff, FruitMark, Lock, Mail, RingMark } from './icons';
+import { navigate } from './router';
 
 type View = 'main' | 'email' | 'password' | 'sso' | 'reset' | 'sent' | 'resetSent';
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
@@ -90,7 +91,8 @@ function SignIn({ onNotice, onOpenChoices }: { onNotice: (m: string) => void; on
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view]);
 
-  const notConnected = () => onNotice(t.notConnected);
+  // Demo sign-in: any method enters the studio (no account service is connected).
+  const notConnected = () => { void onNotice; navigate('/home'); };
   const sendLink = () => { if (isEmail(email)) setView('sent'); };
   const submitSso = () => { if (isEmail(workEmail)) notConnected(); };
   const logIn = () => {
